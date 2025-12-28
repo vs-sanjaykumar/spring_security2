@@ -11,50 +11,49 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.studentmanagement.model.Student;
-import com.example.studentmanagement.repository.StudentRepository;
+import com.example.studentmanagement.model.User;
+import com.example.studentmanagement.repository.UserRepository;
 
 @RestController
 @RequestMapping("/students")
 public class StudentController {
 
-    private final StudentRepository repository;
+    private final UserRepository repository;
 
-    public StudentController(StudentRepository repository) {
+    public StudentController(UserRepository repository) {
         this.repository = repository;
     }
 
     // CREATE
     @PostMapping
-    public Student createStudent(@RequestBody Student student) {
+    public User createStudent(@RequestBody User student) {
         return repository.save(student);
     }
 
     // READ ALL
     @GetMapping
-    public List<Student> getAllStudents() {
+    public List<User> getAllStudents() {
         return repository.findAll();
     }
 
     // READ BY ID
     @GetMapping("/{id}")
-    public Student getStudentById(@PathVariable Long id) {
+    public User getStudentById(@PathVariable Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(() -> new RuntimeException("User not found"));
     }
 
     // UPDATE
     @PutMapping("/{id}")
-    public Student updateStudent(
+    public User updateStudent(
             @PathVariable Long id,
-            @RequestBody Student student) {
+            @RequestBody User student) {
 
-        Student dbStudent = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+        User dbStudent = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        dbStudent.setName(student.getName());
-        dbStudent.setEmail(student.getEmail());
-        dbStudent.setAge(student.getAge());
+        dbStudent.setUsername(student.getUsername());
+        dbStudent.setPassword(student.getPassword());
 
         return repository.save(dbStudent);
     }
@@ -63,6 +62,6 @@ public class StudentController {
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Long id) {
         repository.deleteById(id);
-        return "Student deleted successfully";
+        return "User deleted successfully";
     }
 }
